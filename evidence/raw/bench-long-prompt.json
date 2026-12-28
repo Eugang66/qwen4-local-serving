@@ -1,0 +1,24 @@
+﻿{
+    "wall_s":  4.259,
+    "finish":  "stop",
+    "usage":  {
+                  "completion_tokens":  3,
+                  "prompt_tokens":  7846,
+                  "total_tokens":  7849,
+                  "prompt_tokens_details":  {
+                                                "cached_tokens":  13
+                                            }
+              },
+    "timings":  {
+                    "cache_n":  13,
+                    "prompt_n":  7833,
+                    "prompt_ms":  4154.426,
+                    "prompt_per_token_ms":  0.5303748244606153,
+                    "prompt_per_second":  1885.4590261085405,
+                    "predicted_n":  3,
+                    "predicted_ms":  92.241,
+                    "predicted_per_token_ms":  46.1205,
+                    "predicted_per_second":  21.682332151646232
+                },
+    "text":  "编号:N"
+}

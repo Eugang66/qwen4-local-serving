@@ -1,0 +1,2 @@
+PLACEHOLDER-ONLY--generate-your-own-random-key-with-scripts-bootstrap.ps1
+Do not copy this value into a real deployment. The real ops/qwen4-api-key.txt is gitignored.

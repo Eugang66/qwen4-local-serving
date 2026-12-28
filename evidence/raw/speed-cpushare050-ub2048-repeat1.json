@@ -1,0 +1,23 @@
+﻿{
+    "label":  "unit2.1-CPUshare0.5-ub2048-repeat1",
+    "finish":  "length",
+    "usage":  {
+                  "completion_tokens":  700,
+                  "prompt_tokens":  246,
+                  "total_tokens":  946,
+                  "prompt_tokens_details":  {
+                                                "cached_tokens":  242
+                                            }
+              },
+    "timings":  {
+                    "cache_n":  242,
+                    "prompt_n":  4,
+                    "prompt_ms":  256.073,
+                    "prompt_per_token_ms":  64.01825,
+                    "prompt_per_second":  15.620545703764162,
+                    "predicted_n":  700,
+                    "predicted_ms":  15619.69,
+                    "predicted_per_token_ms":  22.34576537911302,
+                    "predicted_per_second":  44.75120825061189
+                }
+}

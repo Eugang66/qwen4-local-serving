@@ -1,0 +1,23 @@
+﻿{
+    "label":  "unit2.2-final-decode-run2",
+    "finish":  "length",
+    "usage":  {
+                  "completion_tokens":  700,
+                  "prompt_tokens":  246,
+                  "total_tokens":  946,
+                  "prompt_tokens_details":  {
+                                                "cached_tokens":  242
+                                            }
+              },
+    "timings":  {
+                    "cache_n":  242,
+                    "prompt_n":  4,
+                    "prompt_ms":  144.948,
+                    "prompt_per_token_ms":  36.237,
+                    "prompt_per_second":  27.596103430195654,
+                    "predicted_n":  700,
+                    "predicted_ms":  15240.992,
+                    "predicted_per_token_ms":  21.803994277539342,
+                    "predicted_per_second":  45.8631564139657
+                }
+}

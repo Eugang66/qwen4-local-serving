@@ -1,0 +1,40 @@
+﻿{
+    "label":  "unit2.1-noMTP-baseline",
+    "timestamp":  "2026-12-28T14:45:14.3736375+08:00",
+    "finish":  "length",
+    "usage":  {
+                  "completion_tokens":  700,
+                  "prompt_tokens":  245,
+                  "total_tokens":  945,
+                  "prompt_tokens_details":  {
+                                                "cached_tokens":  0
+                                            }
+              },
+    "timings":  {
+                    "cache_n":  0,
+                    "prompt_n":  245,
+                    "prompt_ms":  2608.055,
+                    "prompt_per_token_ms":  10.645122448979592,
+                    "prompt_per_second":  93.939736700338,
+                    "predicted_n":  700,
+                    "predicted_ms":  18170.573,
+                    "predicted_per_token_ms":  25.99509728183119,
+                    "predicted_per_second":  38.4687923710496
+                },
+    "wall_s":  20.818,
+    "prompt":  "请用中文写一篇约650字的说明文，主题是：为什么本地部署大模型时，内存容量和内存带宽不是一回事。要求分点清楚、内容具体、不要标题、不要重复。",
+    "settings":  {
+                     "Pid":  7388,
+                     "ContextSize":  262144,
+                     "CacheTypeK":  "q8_0",
+                     "CacheTypeV":  "q8_0",
+                     "MtpEnabled":  false,
+                     "MtpDraftMax":  2,
+                     "MtpDraftGpuLayers":  99,
+                     "MtpDraftDevice":  "CUDA0",
+                     "MoeCacheCpuShare":  0,
+                     "UbatchSize":  0,
+                     "BatchSize":  0,
+                     "LazyMode":  "auto"
+                 }
+}

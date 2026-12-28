@@ -1,0 +1,39 @@
+﻿{
+    "wall_seconds":  1.839,
+    "response":  {
+                     "choices":  [
+                                     {
+                                         "finish_reason":  "stop",
+                                         "index":  0,
+                                         "message":  {
+                                                         "role":  "assistant",
+                                                         "content":  "本地部署的第一步是**明确需求并选定合适的硬件与软件环境**，包括确定部署目标、评估资源需求、准备服务器或本地设备，以及安装所需的操作系统、运行时依赖和基础框架。"
+                                                     }
+                                     }
+                                 ],
+                     "created":  1798280205,
+                     "model":  "qwen4-35b-a3b-uncensored",
+                     "system_fingerprint":  "b13712-0376b39f9",
+                     "object":  "chat.completion",
+                     "usage":  {
+                                   "completion_tokens":  43,
+                                   "prompt_tokens":  32,
+                                   "total_tokens":  75,
+                                   "prompt_tokens_details":  {
+                                                                 "cached_tokens":  0
+                                                             }
+                               },
+                     "id":  "chatcmpl-BIn9CT6Baj7bwdn3Vzmy7VDCY2w87UED",
+                     "timings":  {
+                                     "cache_n":  0,
+                                     "prompt_n":  32,
+                                     "prompt_ms":  961.52,
+                                     "prompt_per_token_ms":  30.0475,
+                                     "prompt_per_second":  33.28063898826858,
+                                     "predicted_n":  43,
+                                     "predicted_ms":  803.724,
+                                     "predicted_per_token_ms":  19.136285714285716,
+                                     "predicted_per_second":  52.25674485271063
+                                 }
+                 }
+}

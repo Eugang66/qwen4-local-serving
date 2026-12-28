@@ -1,0 +1,23 @@
+﻿{
+    "label":  "unit2.1-CPUshare0.75-repeat2",
+    "finish":  "length",
+    "usage":  {
+                  "completion_tokens":  700,
+                  "prompt_tokens":  246,
+                  "total_tokens":  946,
+                  "prompt_tokens_details":  {
+                                                "cached_tokens":  242
+                                            }
+              },
+    "timings":  {
+                    "cache_n":  242,
+                    "prompt_n":  4,
+                    "prompt_ms":  127.616,
+                    "prompt_per_token_ms":  31.904,
+                    "prompt_per_second":  31.344032096288867,
+                    "predicted_n":  700,
+                    "predicted_ms":  16665.858,
+                    "predicted_per_token_ms":  23.842429184549356,
+                    "predicted_per_second":  41.94203502753954
+                }
+}

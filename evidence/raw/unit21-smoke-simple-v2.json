@@ -1,0 +1,24 @@
+﻿{
+    "finish":  "stop",
+    "usage":  {
+                  "completion_tokens":  23,
+                  "prompt_tokens":  213,
+                  "total_tokens":  236,
+                  "prompt_tokens_details":  {
+                                                "cached_tokens":  0
+                                            }
+              },
+    "reasoning":  "用户要求只回答\"1+1=2\"。直接输出即可。",
+    "content":  "1+1=2",
+    "timings":  {
+                    "cache_n":  0,
+                    "prompt_n":  213,
+                    "prompt_ms":  2630.862,
+                    "prompt_per_token_ms":  12.351464788732395,
+                    "prompt_per_second":  80.96205730289161,
+                    "predicted_n":  23,
+                    "predicted_ms":  677.969,
+                    "predicted_per_token_ms":  30.81677272727273,
+                    "predicted_per_second":  32.44986127684304
+                }
+}

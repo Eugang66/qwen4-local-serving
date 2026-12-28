@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "project": "qwen4-local-serving",
+  "verified_on_local_date": "2026-12-28",
+  "verification_scope": "Same-machine lab measurements; repository scripts were run on the existing install root for both profiles and verify.ps1 passed 13/13. Fresh-machine full download/reinstall was not tested.",
+  "canonical_profile": "fast-128k",
+  "profile_note": "fast-128k is the owner's current daily profile; long-256k is the default launcher when more context headroom is needed. Both share the same frozen thinking settings.",
+  "hardware_baseline": {
+    "cpu": "Intel Xeon E5-2698B v3, 16 cores / 32 threads, 2.00 GHz reported base",
+    "memory": "4 x 32 GiB Hynix HMT84GL7AMR4C-RD DDR3-1866 ECC, four populated channels, 128 GiB total",
+    "gpu": "NVIDIA GeForce RTX 4070 12 GB, 12282 MiB visible, CUDA0",
+    "gpu_driver": "621.47",
+    "cuda_umd": "13.5",
+    "pcie_observed": "Gen1 x16 at idle P-state; Gen3 x16 during inference",
+    "os": "Windows 10 IoT Enterprise LTSC 10.0.19044 x64",
+    "powershell_tested": "5.1.19041.1237"
+  },
+  "runtime": {
+    "project": "ggml-org/llama.cpp",
+    "reported_version": "1.2.0-dev (build 13712, commit 0376b39f9)",
+    "tag": "b13712",
+    "release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13712",
+    "install_directory_name": "llama-b13712-cuda13.5",
+    "assets": [
+      {
+        "file": "llama-b13712-bin-win-cuda-13.5-x64.zip",
+        "bytes": 229816896,
+        "sha256": "a9e90f33388c6c58017137243b78a17caaf465fe9e1d93f1ffcc80cf48675304",
+        "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13712/llama-b13712-bin-win-cuda-13.5-x64.zip"
+      },
+      {
+        "file": "cudart-llama-bin-win-cuda-13.5-x64.zip",
+        "bytes": 426314199,
+        "sha256": "c2bf4cc202bfbaaa7a0b75f5082457c3811326947bb216059b72839d844e9cba",
+        "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13712/cudart-llama-bin-win-cuda-13.5-x64.zip"
+      }
+    ]
+  },
+  "model": {
+    "name": "Qwen4-35B-A3B abliterated UD-Q4_K_XL (mrfakename community GGUF)",
+    "not_official_qwen": true,
+    "repo": "mrfakename/Qwen4-35B-A3B-abliterated-GGUF",
+    "repo_url": "https://huggingface.co/mrfakename/Qwen4-35B-A3B-abliterated-GGUF",
+    "revision": "7a50b8a1760eae9aa93269d309c1f199e142656a",
+    "license_note": "Hugging Face API reported license:apache-2.0 for this community repo; verify the model card and base-model terms before redistribution/use. This repo does not redistribute weights.",
+    "quant": "UD-Q4_K_XL",
+    "files": [
+      {
+        "local_name": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+        "repo_path": "UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+        "bytes": 24719106144,
+        "sha256": "957d1879cd0a0b356a0e04746159b45541a5c16c934d3719bc94d780cf5495dd"
+      },
+      {
+        "local_name": "Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf",
+        "repo_path": "UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf",
+        "bytes": 11520258240,
+        "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+      }
+    ]
+  },
+  "thinking_protocol": {
+    "frozen": true,
+    "reasoning": "on",
+    "reasoning_effort": "xhigh",
+    "reasoning_budget": 8192,
+    "reasoning_format": "deepseek",
+    "preserve_reasoning": true,
+    "reasoning_budget_message_zh": "停止继续权衡，采用当前最优可执行方案，立即调用工具或给出最终答案。",
+    "template": "template/qwen4_chat_template_zh_reasoning.jinja",
+    "template_bytes": 12426,
+    "template_sha256": "68ef4b4d92f6c43aebbfd47d2157ca3868001ce7079f7c3b59760d8a13fb698f",
+    "decision": "Frozen by owner after real-use acceptance (~52 tok/s, clean result, no obvious hallucination observed). Do not tune prompting/budget/effort as a speed change."
+  },
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repeat_penalty": 1.0,
+    "seed": -1
+  },
+  "server": {
+    "openai_model_alias": "qwen4-35b-a3b-uncensored",
+    "bind_default": "0.0.0.0",
+    "port": 8080,
+    "webui": true,
+    "api_key_file_default": "C:/dsh_model_home/ops/qwen4-api-key.txt",
+    "firewall_scope": "LAN/local subnet only; never expose to public internet",
+    "api_key_in_repo": false
+  },
+  "profiles": {
+    "fast-128k": "profiles/fast-128k.json",
+    "long-256k": "profiles/long-256k.json"
+  },
+  "observed_measurements": {
+    "decode_tok_s": {
+      "unit2.1_256k_baseline": [38.47, 38.74],
+      "unit2.2_256k_ubatch2048": [45.31, 45.91, 45.34, 45.86],
+      "unit2.2_fast128k": [57.37, 57.81],
+      "owner_real_usage_approx": 52
+    },
+    "prompt_tok_s_8026_tokens": {
+      "unit2.1_256k": 1158.55,
+      "unit2.2_256k": 907.82,
+      "fast128k": 985.47
+    },
+    "large_prompt_75626_tokens_fast128k": {
+      "prompt_tok_s": 1330.36,
+      "wall_seconds": 56.85
+    },
+    "prefix_cache_A_B_A2": {
+      "8k_cache0_A2": {"prompt_n": 7902, "wall_s": 7.694},
+      "8k_cache8192_A2": {"prompt_n": 2050, "wall_s": 2.515},
+      "75k_cache0_A2": {"prompt_n": 75502, "wall_s": 64.338},
+      "75k_cache8192_A2": {"prompt_n": 2050, "wall_s": 2.886}
+    },
+    "largest_observed_real_context_tokens": 78281,
+    "real_traffic_summary_20261228": {
+      "requests_with_timing": 52,
+      "errors": 0,
+      "generated_tokens_sum": 27014,
+      "generation_seconds_sum": 666.6,
+      "prompt_processed_tokens_sum": 253924,
+      "prompt_seconds_sum": 383.1
+    }
+  },
+  "artifact_policy": {
+    "contains_model_weights": false,
+    "contains_runtime_binaries": false,
+    "contains_api_key": false,
+    "verify_large_artifacts_with": "scripts/verify-artifacts.ps1",
+    "checksums": "SHA256SUMS"
+  }
+}

@@ -1,0 +1,18 @@
+﻿{
+    "wall_s":  6.902,
+    "prompt_tokens":  12017,
+    "predicted_tokens":  5,
+    "finish":  "stop",
+    "text":  "7429",
+    "timings":  {
+                    "cache_n":  13,
+                    "prompt_n":  12004,
+                    "prompt_ms":  6710.481,
+                    "prompt_per_token_ms":  0.5590204098633789,
+                    "prompt_per_second":  1788.8434525036282,
+                    "predicted_n":  5,
+                    "predicted_ms":  140.063,
+                    "predicted_per_token_ms":  35.01575,
+                    "predicted_per_second":  28.558577211683318
+                }
+}

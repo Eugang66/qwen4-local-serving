@@ -1,0 +1,7 @@
+﻿{
+    "Pid":  20988,
+    "Started":  "2026-12-26T18:16:15.8649189+08:00",
+    "Stdout":  "C:\\dsh_model_home\\logs\\baseline-20261226-181615.stdout.log",
+    "Stderr":  "C:\\dsh_model_home\\logs\\baseline-20261226-181615.stderr.log",
+    "Args":  "--model C:\\dsh_model_home\\Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf --alias qwen4-35b-a3b-uncensored --host 127.0.0.1 --port 8080 --no-webui -ngl 99 --moe-cache-fit -c 32768 -np 1 -fa on --cache-ram 0 --reasoning off --spec-type none"
+}

@@ -1,0 +1,25 @@
+﻿{
+    "label":  "unit2.3-final-functional",
+    "finish":  "stop",
+    "usage":  {
+                  "completion_tokens":  23,
+                  "prompt_tokens":  212,
+                  "total_tokens":  235,
+                  "prompt_tokens_details":  {
+                                                "cached_tokens":  0
+                                            }
+              },
+    "timings":  {
+                    "cache_n":  0,
+                    "prompt_n":  212,
+                    "prompt_ms":  2308.223,
+                    "prompt_per_token_ms":  10.88784433962264,
+                    "prompt_per_second":  91.8455452527767,
+                    "predicted_n":  23,
+                    "predicted_ms":  530.466,
+                    "predicted_per_token_ms":  24.11209090909091,
+                    "predicted_per_second":  41.47296904985428
+                },
+    "reasoning":  "用户只问3+5等于几。答案是8。需要简洁回答。",
+    "content":  "3+5=8"
+}

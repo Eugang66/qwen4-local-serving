@@ -1,0 +1,24 @@
+﻿{
+    "wall_s":  7.182,
+    "finish":  "length",
+    "usage":  {
+                  "completion_tokens":  300,
+                  "prompt_tokens":  59,
+                  "total_tokens":  359,
+                  "prompt_tokens_details":  {
+                                                "cached_tokens":  13
+                                            }
+              },
+    "timings":  {
+                    "cache_n":  13,
+                    "prompt_n":  46,
+                    "prompt_ms":  1256.03,
+                    "prompt_per_token_ms":  27.305,
+                    "prompt_per_second":  36.62332906061161,
+                    "predicted_n":  300,
+                    "predicted_ms":  5885.201,
+                    "predicted_per_token_ms":  19.682946488294313,
+                    "predicted_per_second":  50.80540154873215
+                },
+    "text":  "# 本地AI服务器日常巡检清单\n\n**1. GPU显存状态检查**\n使用 `nvidia-smi` 逐卡核查显存占用率，重点关注是否存在单卡显存接近满载（\u003e95%）的情况。记录各卡温度与功耗，确认无异常 throttling 或 ECC 错误计数增长。若发现僵尸进程占用显存，及时清理释放资源。\n\n**2. 内存及带宽监控**\n通过 `free -h` 和 `vmstat` 检查系统可用内存是否充足，关注是否存在 swap 使用量异常升高的现象。定期运行 `mbw` 或 `stream` 基准测试工具验证内存带宽是否达到硬件标称水平的90%以上，排除因频率降级或通道故障导致的性能瓶颈。\n\n**3. 模型文件完整性校验**\n核对 `/models` 目录下各模型文件的 MD5/SHA256 校验值是否与登记记录一致，确认无损坏或被意外覆盖的情况。检查磁盘剩余空间，确保新模型部署前预留足够存储容量（建议不低于总容量的20%空闲）。同时验证模型加载路径和环境变量配置是否正确。\n\n**4. 系统与应用日志审查**\n检查 `/var/log/syslog`、Docker 容器日志及推理框架日志（如 TensorRT、vLLM），筛选过去24小时内的 ERROR 和 WARNING 级别条目。重点关注 CUDA runtime error、NC"
+}

@@ -1,0 +1,26 @@
+# Secrets and local state
+ops/
+logs/
+*.key
+*.env
+qwen4-api-key.txt
+api-key.txt
+
+# Large downloadable artifacts and upstream binaries (never commit)
+*.gguf
+*.gguf.part
+*.zip
+*.part
+*.exe
+*.dll
+llama-b*/
+llama.cpp/
+
+# Generated evidence from a new local run
+local-evidence/
+*.log
+*.sse
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

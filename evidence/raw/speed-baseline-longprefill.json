@@ -1,0 +1,23 @@
+﻿{
+    "label":  "unit2.1-baseline-longprefill",
+    "finish":  "length",
+    "usage":  {
+                  "completion_tokens":  8,
+                  "prompt_tokens":  8026,
+                  "total_tokens":  8034,
+                  "prompt_tokens_details":  {
+                                                "cached_tokens":  0
+                                            }
+              },
+    "timings":  {
+                    "cache_n":  0,
+                    "prompt_n":  8026,
+                    "prompt_ms":  6927.621,
+                    "prompt_per_token_ms":  0.8631473959631198,
+                    "prompt_per_second":  1158.5506770650416,
+                    "predicted_n":  8,
+                    "predicted_ms":  258.025,
+                    "predicted_per_token_ms":  36.86071428571428,
+                    "predicted_per_second":  27.129154151729484
+                }
+}

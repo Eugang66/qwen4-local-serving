@@ -1,0 +1,23 @@
+﻿{
+    "label":  "unit2.1-CPUshare0.5-ub1024-longprefill",
+    "finish":  "length",
+    "usage":  {
+                  "completion_tokens":  8,
+                  "prompt_tokens":  8026,
+                  "total_tokens":  8034,
+                  "prompt_tokens_details":  {
+                                                "cached_tokens":  124
+                                            }
+              },
+    "timings":  {
+                    "cache_n":  124,
+                    "prompt_n":  7902,
+                    "prompt_ms":  11465.216,
+                    "prompt_per_token_ms":  1.450925841559099,
+                    "prompt_per_second":  689.215100701112,
+                    "predicted_n":  8,
+                    "predicted_ms":  269.131,
+                    "predicted_per_token_ms":  38.44728571428571,
+                    "predicted_per_second":  26.009638428869216
+                }
+}

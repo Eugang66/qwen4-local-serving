@@ -1,0 +1,50 @@
+# Example DSH desktop profile patch for Qwen4 local server.
+# No API key is stored here; set QWEN4_LOCAL_API_KEY in DSH's credential environment.
+# Replace <LAN-IP> with the host running llama-server.
+# This example is a starting point, not proof that every DSH version loads it unchanged.
+- id: agent-default-model
+  name: "@deepseek-ai/dsh-agent-default-model"
+  config:
+    provider: qwen4-local
+    model: qwen4-35b-a3b-uncensored
+    reasoningEffort: xhigh
+- id: ui-settings-account
+  name: "@deepseek-ai/dsh-client-ui-settings-account"
+  config:
+    version: 1
+    step: done
+    purpose: null
+    process: standard
+    completion: skipped
+    usage: compact
+    developerTools: false
+- id: ui-chat
+  name: "@deepseek-ai/dsh-client-ui-chat"
+  config:
+    transcriptView: standard
+    performanceUsage: compact
+- id: ui-settings
+  name: "@deepseek-ai/dsh-client-ui-settings"
+  config:
+    enabled: false
+- id: llm-pi-ai
+  name: "@deepseek-ai/dsh-llm-pi-ai"
+  config:
+    providers:
+      qwen4-local:
+        displayName: Qwen4 LAN (thinking)
+        apiKeyEnv: QWEN4_LOCAL_API_KEY
+        api: openai-completions
+        baseURL: http://<LAN-IP>:8080/v1
+        models:
+          - id: qwen4-35b-a3b-uncensored
+            name: qwen4-35b-a3b-uncensored
+            # Match the running server: 262144 for long-256k, 131072 for fast-128k.
+            # A mismatch can delay compaction until the server rejects the request.
+            contextWindow: 262144
+            maxTokens: 49152
+            # Qwen4 template accepts low/high/xhigh. This frozen profile uses xhigh.
+            reasoningEfforts:
+              low: low
+              high: high
+              xhigh: xhigh

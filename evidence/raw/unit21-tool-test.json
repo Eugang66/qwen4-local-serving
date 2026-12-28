@@ -1,0 +1,34 @@
+﻿{
+    "finish":  "tool_calls",
+    "usage":  {
+                  "completion_tokens":  42,
+                  "prompt_tokens":  360,
+                  "total_tokens":  402,
+                  "prompt_tokens_details":  {
+                                                "cached_tokens":  0
+                                            }
+              },
+    "reasoning":  "用户需要我查询北京的当前天气情况，这个工具调用很简单。",
+    "content":  "",
+    "tool_calls":  [
+                       {
+                           "type":  "function",
+                           "function":  {
+                                            "name":  "get_weather",
+                                            "arguments":  "{\"city\":\"Beijing\"}"
+                                        },
+                           "id":  "rCRUgSKSOdGq1h66302DifnSGQ7TC40v"
+                       }
+                   ],
+    "timings":  {
+                    "cache_n":  0,
+                    "prompt_n":  360,
+                    "prompt_ms":  3032.56,
+                    "prompt_per_token_ms":  8.423777777777778,
+                    "prompt_per_second":  118.71158361252539,
+                    "predicted_n":  42,
+                    "predicted_ms":  1285.366,
+                    "predicted_per_token_ms":  31.35039024390244,
+                    "predicted_per_second":  31.897529575233822
+                }
+}

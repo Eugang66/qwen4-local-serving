@@ -1,0 +1,23 @@
+﻿{
+    "label":  "unit2.1-cs0.5-ub2048-lazyoff-repeat2",
+    "finish":  "length",
+    "usage":  {
+                  "completion_tokens":  700,
+                  "prompt_tokens":  246,
+                  "total_tokens":  946,
+                  "prompt_tokens_details":  {
+                                                "cached_tokens":  242
+                                            }
+              },
+    "timings":  {
+                    "cache_n":  242,
+                    "prompt_n":  4,
+                    "prompt_ms":  134.727,
+                    "prompt_per_token_ms":  33.68175,
+                    "prompt_per_second":  29.68966873752106,
+                    "predicted_n":  700,
+                    "predicted_ms":  15687.867,
+                    "predicted_per_token_ms":  22.44330042918455,
+                    "predicted_per_second":  44.5567265454252
+                }
+}
