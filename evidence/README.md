@@ -1,6 +1,6 @@
 # 原始证据说明
 
-`raw/`里是实验机日志目录下挑选的机器可读JSON（速度/功能/前缀缓存试验）。它们不是当前配置入口；当前参数看`../manifest.json`和`../profiles/`。这些文件帮助核查报告数字、测试口径和失败尝试。
+`raw/`里是旧llama.cpp阶段实验机日志目录下挑选的机器可读JSON（速度/功能/前缀缓存试验）。它们不是当前配置入口。**2026-12-30新增第四套Strata证据在[`strata/`](strata/README.md)**；当前参数看`../docs/strata/README.md`、`../docs/strata/config-v2.json`与`../manifest.json`。旧`../profiles/`仍是llama.cpp profile。
 
 ## 命名
 
@@ -18,7 +18,7 @@
 
 ## 脱敏与限制
 
-- 原始JSON保留当时完整运行设置（`settings`/`Args`）以利核查；可能含实验机路径`C:\dsh_model_home`和用户目录名，但不含API key。实际key只在本机`ops/qwen4-api-key.txt`，未进入本仓库。
+- 旧llama原始JSON保留当时运行设置（`settings`/`Args`）以利核查；可能含实验机路径`C:\dsh_model_home`和用户目录名，但不含API key。**Strata原始results含本机key字段，所以没有原样公开**：`strata/`里的版本是移除secret/private路径后的脱敏统计与合成响应。
 - 这些JSON来自单机、顺序、有限重复测量；吞吐不是固定SLA。不同GPU/后台/温度会变。
 - 未打包完整stderr日志/SSE原文；若需要，原实验机保留了日志。历史完整Markdown在`../docs/lab-notes/`。
 - 所有值是历史证据，不代表每次使用都会重现同样的小数。最新用户真实体验约52tok/s，非严格性能测试。

@@ -1,10 +1,10 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "project": "qwen4-local-serving",
-  "verified_on_local_date": "2026-12-28",
-  "verification_scope": "Same-machine lab measurements; repository scripts were run on the existing install root for both profiles and verify.ps1 passed 13/13. Fresh-machine full download/reinstall was not tested.",
-  "canonical_profile": "fast-128k",
-  "profile_note": "fast-128k is the owner's current daily profile; long-256k is the default launcher when more context headroom is needed. Both share the same frozen thinking settings.",
+  "verified_on_local_date": "2026-12-30",
+  "verification_scope": "Fourth owner-current configuration (Strata) was tested on the owner machine: 10-case Chinese injection rerun, 6-run same-prompt bench + one prefill on 2026-12-30, and prior raw responses were re-audited. Legacy llama.cpp measurements remain historical; fresh-machine one-click install for Strata was not tested.",
+  "canonical_profile": "strata-q4xl-256k-v2",
+  "profile_note": "The owner now runs the fourth configuration, a Strata reference profile. The profiles map below remains the legacy llama.cpp launcher profiles; see configuration_inventory and owner_current_configuration.",
   "hardware_baseline": {
     "cpu": "Intel Xeon E5-2698B v3, 16 cores / 32 threads, 2.00 GHz reported base",
     "memory": "4 x 32 GiB Hynix HMT84GL7AMR4C-RD DDR3-1866 ECC, four populated channels, 128 GiB total",
@@ -34,7 +34,8 @@
         "sha256": "c2bf4cc202bfbaaa7a0b75f5082457c3811326947bb216059b72839d844e9cba",
         "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13712/cudart-llama-bin-win-cuda-13.5-x64.zip"
       }
-    ]
+    ],
+    "scope": "legacy llama.cpp runtime only; fourth uses strata_reference"
   },
   "model": {
     "name": "Qwen4-35B-A3B abliterated UD-Q4_K_XL (mrfakename community GGUF)",
@@ -88,7 +89,8 @@
     "webui": true,
     "api_key_file_default": "C:/dsh_model_home/ops/qwen4-api-key.txt",
     "firewall_scope": "LAN/local subnet only; never expose to public internet",
-    "api_key_in_repo": false
+    "api_key_in_repo": false,
+    "scope": "legacy llama.cpp scripts/manifest defaults only; fourth config and model id are in docs/strata/config-v2.json"
   },
   "profiles": {
     "fast-128k": "profiles/fast-128k.json",
@@ -96,9 +98,20 @@
   },
   "observed_measurements": {
     "decode_tok_s": {
-      "unit2.1_256k_baseline": [38.47, 38.74],
-      "unit2.2_256k_ubatch2048": [45.31, 45.91, 45.34, 45.86],
-      "unit2.2_fast128k": [57.37, 57.81],
+      "unit2.1_256k_baseline": [
+        38.47,
+        38.74
+      ],
+      "unit2.2_256k_ubatch2048": [
+        45.31,
+        45.91,
+        45.34,
+        45.86
+      ],
+      "unit2.2_fast128k": [
+        57.37,
+        57.81
+      ],
       "owner_real_usage_approx": 52
     },
     "prompt_tok_s_8026_tokens": {
@@ -111,10 +124,22 @@
       "wall_seconds": 56.85
     },
     "prefix_cache_A_B_A2": {
-      "8k_cache0_A2": {"prompt_n": 7902, "wall_s": 7.694},
-      "8k_cache8192_A2": {"prompt_n": 2050, "wall_s": 2.515},
-      "75k_cache0_A2": {"prompt_n": 75502, "wall_s": 64.338},
-      "75k_cache8192_A2": {"prompt_n": 2050, "wall_s": 2.886}
+      "8k_cache0_A2": {
+        "prompt_n": 7902,
+        "wall_s": 7.694
+      },
+      "8k_cache8192_A2": {
+        "prompt_n": 2050,
+        "wall_s": 2.515
+      },
+      "75k_cache0_A2": {
+        "prompt_n": 75502,
+        "wall_s": 64.338
+      },
+      "75k_cache8192_A2": {
+        "prompt_n": 2050,
+        "wall_s": 2.886
+      }
     },
     "largest_observed_real_context_tokens": 78281,
     "real_traffic_summary_20261228": {
@@ -131,6 +156,138 @@
     "contains_runtime_binaries": false,
     "contains_api_key": false,
     "verify_large_artifacts_with": "scripts/verify-artifacts.ps1",
-    "checksums": "SHA256SUMS"
-  }
+    "checksums": "SHA256SUMS",
+    "contains_strata_runtime_or_installer": false,
+    "contains_private_api_keys": false,
+    "public_strata_evidence_is_sanitized": true
+  },
+  "legacy_profile_note": "profiles/ still contains the two llama.cpp Q4_K_XL profiles consumed by scripts/start-profile.ps1. The owner's third llama.cpp profile is IQ4_XS128K and is retained locally, not in the scripts. Do not feed docs/strata/config-v2.json to start-profile.ps1 or llama.cpp.",
+  "owner_current_configuration": {
+    "id": "04",
+    "name": "strata-q4xl-256k-v2",
+    "engine": "Strata",
+    "status": "running on owner machine at 2026-12-30 evidence audit",
+    "docs": "docs/strata/README.md",
+    "config_reference": "docs/strata/config-v2.json",
+    "runbook": "docs/strata/RUNBOOK.md"
+  },
+  "configuration_inventory": [
+    {
+      "id": "01",
+      "name": "long-256k",
+      "runtime": "llama.cpp b13712",
+      "quant": "Q4_K_XL",
+      "context": 262144,
+      "status": "retained legacy llama profile; stopped",
+      "profile": "profiles/long-256k.json"
+    },
+    {
+      "id": "02",
+      "name": "fast-128k",
+      "runtime": "llama.cpp b13712",
+      "quant": "Q4_K_XL",
+      "context": 131072,
+      "status": "retained legacy llama profile; stopped",
+      "profile": "profiles/fast-128k.json"
+    },
+    {
+      "id": "03",
+      "name": "fast-128k-iq4xs",
+      "runtime": "llama.cpp b13712",
+      "quant": "UD-IQ4_XS",
+      "context": 131072,
+      "status": "owner-local experiment; stopped; not exposed by repo start-profile.ps1",
+      "profile": null
+    },
+    {
+      "id": "04",
+      "name": "strata-q4xl-256k-v2",
+      "runtime": "Strata 0.2.44 / Qwen4 engine 0.1.97",
+      "quant": "UD-Q4_K_XL",
+      "context": 262144,
+      "status": "owner-current; running during audit",
+      "profile": "docs/strata/config-v2.json"
+    }
+  ],
+  "strata_reference": {
+    "cli": "0.2.44",
+    "terminal_build": "0.1.96",
+    "qwen4_engine": "0.1.97-windows-x86_64-cuda-cuda13",
+    "preset": "qwen4-256k-optimized-v2",
+    "profile": "docs/strata/config-v2.json",
+    "engine_not_distributed_here": true,
+    "one_click_installer_tested": false,
+    "chinese_thinking": {
+      "soft_template": "template/qwen4_chat_template_zh_reasoning.jinja",
+      "final_prefill_template": "template/strata/qwen4_chat_template_zh_prefill.jinja",
+      "final_prefill_sha256": "74e9dc8b4d3f81c451c3a0f3f4fe1a49d53a9c209c568a36981d2bc7300891de",
+      "shared_reasoning_budget_tokens": 8192,
+      "steering_level": "prompt-prefix; not logit mask"
+    },
+    "audit": "docs/strata/EVIDENCE-AUDIT.md",
+    "evidence": "evidence/strata/README.md"
+  },
+  "strata_observed_measurements": {
+    "historical_short_bench_before_chinese_prefix_20261229": {
+      "n": 6,
+      "mean_tok_s": 133.65,
+      "median_tok_s": 133.45,
+      "range_tok_s": [
+        130.9,
+        136.5
+      ],
+      "all_700_tokens_were_reasoning": true
+    },
+    "short_bench_with_chinese_prefix_20261230": {
+      "n": 6,
+      "mean_tok_s": 118.2333,
+      "median_tok_s": 116.15,
+      "range_tok_s": [
+        95.4,
+        140.8
+      ],
+      "reasoning_tokens_per_run": [
+        366,
+        366,
+        366,
+        275,
+        366,
+        366
+      ],
+      "note": "visible answer tokens already generated; output composition differs, not pure prefix penalty"
+    },
+    "runtime_done_log_after_prefix_until_0031": {
+      "all": {
+        "n": 181,
+        "mean_tok_s": 145.0,
+        "median_tok_s": 141.2
+      },
+      "at_least_1000_tokens": {
+        "n": 75,
+        "mean_tok_s": 164.2,
+        "median_tok_s": 157.9,
+        "range_tok_s": [
+          131.5,
+          226.4
+        ]
+      },
+      "one_example": {
+        "tokens": 12978,
+        "seconds": 84,
+        "tok_s": 157.3
+      }
+    },
+    "legacy_phase_01_094": {
+      "drafting_off_mean_tok_s": 85.34,
+      "n": 5,
+      "explicit_mtp_mean_tok_s": 107.2,
+      "n_mtp": 4,
+      "mtp_gain_percent": 25.6,
+      "mtp_plus_cjk_mean_tok_s": 112.725,
+      "n_cjk": 8
+    },
+    "evidence": "evidence/strata/variant-summary.json",
+    "retracted": "reserve384 ten-sample122.34/+8%; prefix-stable139-to-123/MTP-acceptance-drop cause. See docs/strata/EVIDENCE-AUDIT.md."
+  },
+  "field_scope_note": "Existing runtime/model/thinking_protocol/sampling/server/profiles/observed_measurements fields describe the llama.cpp baseline unless explicitly under strata_* or owner_current_configuration."
 }

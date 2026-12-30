@@ -1,0 +1,74 @@
+[
+  {
+    "i": 1,
+    "finish": "stop",
+    "wall_s": 5.549,
+    "reasoning_tokens": 56,
+    "completion_tokens": 130,
+    "reasoning_chars": 73,
+    "content_chars": 97,
+    "reasoning_content": "让我想想。\n\n题目：男生是女生3倍，全班40人。女生x，男生3x，4x=40，x=10，男生30，女生10。\n\n最小步骤：直接列式求解并给出答案。",
+    "content": "设女生为 x 人，则男生为 3x 人。\n\nx + 3x = 40  \n4x = 40  \nx = 10\n\n男生：3 × 10 = 30（人）\n\n**最终答案：男生 30 人，女生 10 人。**",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 235,
+      "prompt_ms": 4689.6,
+      "prompt_per_token_ms": 19.956,
+      "prompt_per_second": 50.1,
+      "predicted_n": 130,
+      "predicted_ms": 833.7,
+      "predicted_per_token_ms": 6.413,
+      "predicted_per_second": 155.9,
+      "draft_n": 105,
+      "draft_n_accepted": 76
+    }
+  },
+  {
+    "i": 2,
+    "finish": "stop",
+    "wall_s": 3.587,
+    "reasoning_tokens": 101,
+    "completion_tokens": 204,
+    "reasoning_chars": 136,
+    "content_chars": 159,
+    "reasoning_content": "需求很简单：已知男生是女生的3倍，全班共40人，求男女各几人。最小步骤就是设女生为x人，男生3x人，然后解方程x + 3x = 40。\n\n女生：x = 40 ÷ 4 = 10人\n男生：3x = 30人\n\n验证一下：30是10的3倍，总数也对。方案可执行，直接给出最终答案。",
+    "content": "设女生为 \\(x\\) 人，则男生为 \\(3x\\) 人。\n\n\\[\nx + 3x = 40\n\\]\n\n\\[\n4x = 40 \\quad\\Rightarrow\\quad x = 10\n\\]\n\n所以女生 \\(10\\) 人，男生 \\(3 \\times 10 = 30\\) 人。\n\n**最终答案：男生 30 人，女生 10 人。**",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 235,
+      "prompt_ms": 2170.0,
+      "prompt_per_token_ms": 9.234,
+      "prompt_per_second": 108.3,
+      "predicted_n": 204,
+      "predicted_ms": 1374.1,
+      "predicted_per_token_ms": 6.736,
+      "predicted_per_second": 148.5,
+      "draft_n": 165,
+      "draft_n_accepted": 114
+    }
+  },
+  {
+    "i": 3,
+    "finish": "stop",
+    "wall_s": 3.051,
+    "reasoning_tokens": 89,
+    "completion_tokens": 170,
+    "reasoning_chars": 116,
+    "content_chars": 105,
+    "reasoning_content": "\n\n需求：解简单比例问题，给出男生和女生人数。差异：无，直接可算。\n\n最小步骤：设女生x人，男生3x人，x+3x=40，4x=40，x=10，男生30人。\n\n验证：30是10的3倍，总数40。答案确定。\n\n格式要求：最终答案，简洁。",
+    "content": "设女生为 x 人，则男生为 3x 人。\n\nx + 3x = 40  \n4x = 40  \nx = 10\n\n女生 10 人，男生 3 × 10 = 30 人。\n\n**最终答案：男生 30 人，女生 10 人。**",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 235,
+      "prompt_ms": 1940.7,
+      "prompt_per_token_ms": 8.258,
+      "prompt_per_second": 121.1,
+      "predicted_n": 170,
+      "predicted_ms": 1074.4,
+      "predicted_per_token_ms": 6.32,
+      "predicted_per_second": 158.2,
+      "draft_n": 130,
+      "draft_n_accepted": 99
+    }
+  }
+]

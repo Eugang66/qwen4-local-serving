@@ -1,5 +1,7 @@
 # 架构：这台机器怎样运行35B MoE
 
+> **状态说明（2026-12-30）**：本文件仍是**旧llama.cpp三套基线阶段**的历史资料；其中“当前推荐/当前日常档”等是当时（2026-12-28）的状态。维护者当前运行的是第四套Strata中文思考快档，现状入口见 [docs/strata/README.md](strata/README.md)，数字/撤回见 [证据审计](strata/EVIDENCE-AUDIT.md)。
+
 ## 数据流
 
 模型是Qwen4-35B-A3B：总参数约35B，但每token只激活一部分专家（A3B）。文件是社区abliterated模型的动态UD-Q4_K_XL量化，约36.24GB，不能整个塞进12GB显存。

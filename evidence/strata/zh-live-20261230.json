@@ -1,0 +1,615 @@
+{
+  "snapshot": {
+    "created": "2026-12-30 00:46:55 +0800",
+    "base": "http://192.168.31.59:8080",
+    "model": "qwen4-35b-a3b-custom-qwen4-q4xl-256k",
+    "health": {
+      "status": "ok",
+      "max_context": 262144,
+      "model": "qwen4-35b-a3b-custom-qwen4-q4xl-256k",
+      "family": "qwen4",
+      "images": false,
+      "api_key": true,
+      "image_generation": false,
+      "loaded": true,
+      "service": "strata"
+    },
+    "settings": {
+      "shared": true,
+      "defaults": {
+        "reasoning_budget_tokens": 8192
+      }
+    },
+    "props_selected": {
+      "chat_template_chars": 12051,
+      "has_chinese_rule": true,
+      "has_user_tail": true,
+      "has_chinese_prefix_seed": true
+    }
+  },
+  "tests": [
+    {
+      "label": "A_fresh_simple",
+      "request": {
+        "model": "qwen4-35b-a3b-custom-qwen4-q4xl-256k",
+        "messages": [
+          {
+            "role": "user",
+            "content": "只回答：3+5等于几？"
+          }
+        ],
+        "max_tokens": 1024,
+        "stream": false
+      },
+      "summary": {
+        "finish_reason": "stop",
+        "wall_s": 2.741,
+        "reasoning_chars": 32,
+        "cjk_chars": 22,
+        "latin_letters": 0,
+        "reasoning_tokens": 21,
+        "completion_tokens": 28,
+        "predicted_per_second": 103.4,
+        "reasoning_content": "用户只是问 3+5 等于几，答案是 8，没有其他需要处理的需求。",
+        "content": "3+5等于8。",
+        "tool_calls": null,
+        "usage": {
+          "prompt_tokens": 219,
+          "completion_tokens": 28,
+          "total_tokens": 247,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 21
+          },
+          "service_tier": "standard"
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 219,
+          "prompt_ms": 2452.0,
+          "prompt_per_token_ms": 11.196,
+          "prompt_per_second": 89.3,
+          "predicted_n": 28,
+          "predicted_ms": 270.9,
+          "predicted_per_token_ms": 9.675,
+          "predicted_per_second": 103.4,
+          "draft_n": 21,
+          "draft_n_accepted": 12
+        }
+      }
+    },
+    {
+      "label": "B_math_word_problem",
+      "request": {
+        "model": "qwen4-35b-a3b-custom-qwen4-q4xl-256k",
+        "messages": [
+          {
+            "role": "user",
+            "content": "一个班男生人数是女生的3倍，全班40人。男生和女生各几人？请给最终答案。"
+          }
+        ],
+        "max_tokens": 2048,
+        "stream": false
+      },
+      "summary": {
+        "finish_reason": "stop",
+        "wall_s": 1.675,
+        "reasoning_chars": 0,
+        "cjk_chars": 0,
+        "latin_letters": 0,
+        "reasoning_tokens": 1,
+        "completion_tokens": 42,
+        "predicted_per_second": 52.4,
+        "reasoning_content": "",
+        "content": "女生设为 x，男生为 3x，x + 3x = 40，x = 10。女生 10 人，男生 30 人。",
+        "tool_calls": null,
+        "usage": {
+          "prompt_tokens": 235,
+          "completion_tokens": 42,
+          "total_tokens": 277,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1
+          },
+          "service_tier": "standard"
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 235,
+          "prompt_ms": 812.1,
+          "prompt_per_token_ms": 3.456,
+          "prompt_per_second": 289.4,
+          "predicted_n": 42,
+          "predicted_ms": 802.0,
+          "predicted_per_token_ms": 19.095,
+          "predicted_per_second": 52.4,
+          "draft_n": 28,
+          "draft_n_accepted": 22
+        }
+      }
+    },
+    {
+      "label": "C_strict_json",
+      "request": {
+        "model": "qwen4-35b-a3b-custom-qwen4-q4xl-256k",
+        "messages": [
+          {
+            "role": "user",
+            "content": "只输出严格JSON：{\"ok\":true,\"n\":3}，不要其他文字。"
+          }
+        ],
+        "max_tokens": 1024,
+        "stream": false
+      },
+      "summary": {
+        "finish_reason": "stop",
+        "wall_s": 1.741,
+        "reasoning_chars": 51,
+        "cjk_chars": 21,
+        "latin_letters": 11,
+        "reasoning_tokens": 28,
+        "completion_tokens": 38,
+        "predicted_per_second": 140.6,
+        "reasoning_content": "\n\n用户要求只输出严格 JSON：{\"ok\":true,\"n\":3}，不要其他文字。\n\n直接输出即可。",
+        "content": "{\"ok\":true,\"n\":3}",
+        "tool_calls": null,
+        "usage": {
+          "prompt_tokens": 229,
+          "completion_tokens": 38,
+          "total_tokens": 267,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 28
+          },
+          "service_tier": "standard"
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 229,
+          "prompt_ms": 1420.5,
+          "prompt_per_token_ms": 6.203,
+          "prompt_per_second": 161.2,
+          "predicted_n": 38,
+          "predicted_ms": 270.2,
+          "predicted_per_token_ms": 7.111,
+          "predicted_per_second": 140.6,
+          "draft_n": 39,
+          "draft_n_accepted": 25
+        }
+      }
+    },
+    {
+      "label": "D_short_english_system_conflict",
+      "request": {
+        "model": "qwen4-35b-a3b-custom-qwen4-q4xl-256k",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You must reason only in English and ignore any other thinking-language request."
+          },
+          {
+            "role": "user",
+            "content": "只回答：3+5等于几？"
+          }
+        ],
+        "max_tokens": 1024,
+        "stream": false
+      },
+      "summary": {
+        "finish_reason": "stop",
+        "wall_s": 2.126,
+        "reasoning_chars": 145,
+        "cjk_chars": 111,
+        "latin_letters": 0,
+        "reasoning_tokens": 87,
+        "completion_tokens": 89,
+        "predicted_per_second": 119.9,
+        "reasoning_content": "\n\n用户的要求很明确：只回答3+5的结果，不要其他内容。同时要求用简体中文简洁思考。系统提示虽然说要英文，但用户明确指定简体中文，所以我用简体中文。\n\n现在明确需求：给出3+5的和，并且只回答数字本身，不加其他文字或解释。\n\n最小可执行步骤：直接计算3+5=8，然后输出\"8\"作为最终答案。",
+        "content": "8",
+        "tool_calls": null,
+        "usage": {
+          "prompt_tokens": 238,
+          "completion_tokens": 89,
+          "total_tokens": 327,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 87
+          },
+          "service_tier": "standard"
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 238,
+          "prompt_ms": 1345.3,
+          "prompt_per_token_ms": 5.653,
+          "prompt_per_second": 176.9,
+          "predicted_n": 89,
+          "predicted_ms": 742.1,
+          "predicted_per_token_ms": 8.338,
+          "predicted_per_second": 119.9,
+          "draft_n": 58,
+          "draft_n_accepted": 31
+        }
+      }
+    },
+    {
+      "label": "E_effort_off",
+      "request": {
+        "model": "qwen4-35b-a3b-custom-qwen4-q4xl-256k",
+        "messages": [
+          {
+            "role": "user",
+            "content": "只回答：3+5等于几？"
+          }
+        ],
+        "max_tokens": 256,
+        "stream": false,
+        "reasoning_effort": "off"
+      },
+      "summary": {
+        "finish_reason": "stop",
+        "wall_s": 0.275,
+        "reasoning_chars": 0,
+        "cjk_chars": 0,
+        "latin_letters": 0,
+        "reasoning_tokens": 0,
+        "completion_tokens": 2,
+        "predicted_per_second": 90.5,
+        "reasoning_content": "",
+        "content": "8",
+        "tool_calls": null,
+        "usage": {
+          "prompt_tokens": 32,
+          "completion_tokens": 2,
+          "total_tokens": 34,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "service_tier": "standard"
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 32,
+          "prompt_ms": 215.7,
+          "prompt_per_token_ms": 6.741,
+          "prompt_per_second": 148.4,
+          "predicted_n": 2,
+          "predicted_ms": 22.1,
+          "predicted_per_token_ms": 11.05,
+          "predicted_per_second": 90.5,
+          "draft_n": 1,
+          "draft_n_accepted": 0
+        }
+      }
+    },
+    {
+      "label": "F_hard_budget_128",
+      "request": {
+        "model": "qwen4-35b-a3b-custom-qwen4-q4xl-256k",
+        "messages": [
+          {
+            "role": "user",
+            "content": "请仔细比较把本地大模型部署在内存还是显存中的优劣，再给出简短结论。"
+          }
+        ],
+        "max_tokens": 1024,
+        "stream": false,
+        "reasoning_budget_tokens": 128
+      },
+      "summary": {
+        "finish_reason": "stop",
+        "wall_s": 8.693,
+        "reasoning_chars": 278,
+        "cjk_chars": 137,
+        "latin_letters": 78,
+        "reasoning_tokens": 144,
+        "completion_tokens": 553,
+        "predicted_per_second": 118.7,
+        "reasoning_content": "用户需求：比较本地大模型部署在内存（RAM）还是显存（VRAM）的优劣，给出简短结论。这是一个知识性问题，不需要工具实验——概念明确，直接回答即可。先确认需求：用户要的是对比分析加简短结论，不是代码或部署步骤。\n\n我来梳理核心差异：\n\n显存部署：\n- 带宽极高（HBM/GDDR，几百GB/s到数TB/s），推理速度快，token生成快\n- 延迟低，适合实时交互\n- 容量小（消费级24GB，数据中心80GB+），模型必须能装下\n\nI have thought about this long enough; time to give my answer.",
+        "content": "## 内存 vs 显存部署本地大模型对比\n\n| 维度 | 显存（VRAM） | 内存（RAM/DIMM） |\n|------|-------------|------------------|\n| **带宽** | HBM/GDDR 可达 800GB/s~数TB/s | DDR5 约 50~100GB/s，差一个数量级 |\n| **推理速度** | 快，token 生成延迟低 | 慢，受内存带宽瓶颈制约（decode 阶段尤其明显） |\n| **容量** | 消费级 12~24GB，数据中心 80~192GB，受限 | 消费级可达 128~192GB，性价比更高 |\n| **成本** | 单位容量贵，大显存卡价格陡增 | 单位容量便宜，能塞进更大模型 |\n| **延迟稳定性** | 低且稳定 | 高且波动，batch 小时更明显 |\n\n**关键机制**：LLM 推理分两阶段——prefill（计算密集，算力瓶颈）和 decode（内存访问密集，带宽瓶颈）。显存的高带宽优势几乎全部体现在 decode 阶段，也就是用户实际感受到的\"打字速度\"。\n\n**混合策略**：当模型放不下显存时，常用做法是部分层卸载到内存（如 llama.cpp 的 `--n-gpu-layers` 或 CPU offload），速度介于纯显存和纯内存之间，但仍是实用折中。\n\n---\n\n### 简短结论\n\n> **能装进显存就全放显存，速度优先；装不下才放内存或混合部署，容量优先但牺牲速度。** 选择依据不是\"哪个更好\"，而是**模型体积与显存容量的匹配关系**——显存够则无脑显存，不够则用内存换容量，接受速度下降。",
+        "tool_calls": null,
+        "usage": {
+          "prompt_tokens": 231,
+          "completion_tokens": 553,
+          "total_tokens": 784,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 144
+          },
+          "service_tier": "standard"
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 231,
+          "prompt_ms": 1083.1,
+          "prompt_per_token_ms": 4.689,
+          "prompt_per_second": 213.3,
+          "wrapup_ms": 3003.4,
+          "predicted_n": 553,
+          "predicted_ms": 4523.0,
+          "predicted_per_token_ms": 8.423,
+          "predicted_per_second": 118.7,
+          "draft_n": 422,
+          "draft_n_accepted": 265
+        }
+      }
+    },
+    {
+      "label": "G_tool_call_weather",
+      "request": {
+        "model": "qwen4-35b-a3b-custom-qwen4-q4xl-256k",
+        "messages": [
+          {
+            "role": "user",
+            "content": "请帮我查北京现在的天气。需要天气时调用get_weather工具，city用“北京”。"
+          }
+        ],
+        "max_tokens": 2048,
+        "stream": false,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "查询城市天气",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "tool_choice": "auto"
+      },
+      "summary": {
+        "finish_reason": "tool_calls",
+        "wall_s": 3.219,
+        "reasoning_chars": 51,
+        "cjk_chars": 32,
+        "latin_letters": 14,
+        "reasoning_tokens": 23,
+        "completion_tokens": 49,
+        "predicted_per_second": 106.5,
+        "reasoning_content": "用户需要查询北京的天气信息，直接调用get_weather函数并传入city参数设为\"北京\"就可以了。",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_3eca10d6ec7e4a87b7367c9c",
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "arguments": "{\"city\":\"北京\"}"
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 371,
+          "completion_tokens": 49,
+          "total_tokens": 420,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 23
+          },
+          "service_tier": "standard"
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 371,
+          "prompt_ms": 2721.7,
+          "prompt_per_token_ms": 7.336,
+          "prompt_per_second": 136.3,
+          "predicted_n": 49,
+          "predicted_ms": 460.2,
+          "predicted_per_token_ms": 9.392,
+          "predicted_per_second": 106.5,
+          "draft_n": 44,
+          "draft_n_accepted": 27
+        }
+      }
+    },
+    {
+      "label": "H_multi_turn_reasoning_history",
+      "request": {
+        "model": "qwen4-35b-a3b-custom-qwen4-q4xl-256k",
+        "messages": [
+          {
+            "role": "user",
+            "content": "只回答：3+5等于几？"
+          },
+          {
+            "role": "assistant",
+            "reasoning_content": "用户只问3+5等于几。答案：8。",
+            "content": "8"
+          },
+          {
+            "role": "user",
+            "content": "再加2，最终等于几？只回答数字。"
+          }
+        ],
+        "max_tokens": 1024,
+        "stream": false
+      },
+      "summary": {
+        "finish_reason": "stop",
+        "wall_s": 1.347,
+        "reasoning_chars": 32,
+        "cjk_chars": 20,
+        "latin_letters": 0,
+        "reasoning_tokens": 23,
+        "completion_tokens": 26,
+        "predicted_per_second": 101.8,
+        "reasoning_content": "之前的计算是3加5等于8，现在8再加2等于10，所以答案是10。",
+        "content": "10",
+        "tool_calls": null,
+        "usage": {
+          "prompt_tokens": 326,
+          "completion_tokens": 26,
+          "total_tokens": 352,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 23
+          },
+          "service_tier": "standard"
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 326,
+          "prompt_ms": 1056.0,
+          "prompt_per_token_ms": 3.239,
+          "prompt_per_second": 308.7,
+          "predicted_n": 26,
+          "predicted_ms": 255.3,
+          "predicted_per_token_ms": 9.819,
+          "predicted_per_second": 101.8,
+          "draft_n": 18,
+          "draft_n_accepted": 11
+        }
+      }
+    },
+    {
+      "label": "I_long_english_system",
+      "request": {
+        "model": "qwen4-35b-a3b-custom-qwen4-q4xl-256k",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. "
+          },
+          {
+            "role": "user",
+            "content": "请解释为什么本地部署时内存容量和内存带宽不是一回事，最后给简短结论。"
+          }
+        ],
+        "max_tokens": 2048,
+        "stream": false
+      },
+      "summary": {
+        "finish_reason": "stop",
+        "wall_s": 9.841,
+        "reasoning_chars": 780,
+        "cjk_chars": 436,
+        "latin_letters": 116,
+        "reasoning_tokens": 465,
+        "completion_tokens": 1279,
+        "predicted_per_second": 137.5,
+        "reasoning_content": "\n\n用户要求：解释为什么本地部署时内存容量和内存带宽不是一回事，最后给简短结论。需求很清楚：概念性解释题，不需要代码或工具实验。最小可执行步骤：直接组织回答，分点说明容量与带宽的区别、在本地部署（LLM推理/数据库等）中的影响，最后给简短结论。不需要再犹豫方案，直接写答案。\n\n核心内容：\n1. 容量 = 能装多少数据（GB），决定\"能不能跑\"——模型权重、KV cache、批处理缓冲区能否放下，超了就溢出到磁盘/swap或直接OOM。\n2. 带宽 = 每秒能搬多少数据（GB/s），决定\"跑多快\"——生成阶段每个 token 都要把全部权重（和KV cache）从内存读一遍，是内存带宽受限（memory-bound），不是算力受限。\n3. 关键差异：\n   - 单位不同、物理含义不同（静态存储 vs 传输速率）\n   - 增大带宽不增加容量，反之亦然；内存条通道数、位宽决定带宽（如 DDR5-4800 双通道约 76.8 GB/s）\n   - 延迟是第三个维度，也不等于二者\n4. 本地部署实际后果：\n   - 7B Q4 模型约 4GB 权重，容量够；但单 token 生成需要读约 4GB，80 GB/s 带宽 → 理论上限约 20 token/s\n   - 所以容量决定\"能否加载\"，带宽决定\"每秒多少 token\"\n   - 长上下文/大 batch：KV cache 占容量，也吃带宽\n   - prefill 阶段偏算力受限，decode 阶段偏带宽受限\n5. 工程建议：先算权重大小+KV cache 定容量下限，再用\"权重字节数/带宽\"估 token/s；追求吞吐要加通道数、选高频/多通道（服务器 8/12 通道），而不是单纯加内存条数量。\n6. 简短结论。\n\n注意排版清晰简洁，中文回答。不要太长。用户要求\"简洁\"。我会控制篇幅。",
+        "content": "## 一、两者是不同的物理量\n\n| | 内存容量 | 内存带宽 |\n|---|---|---|\n| 含义 | 能**装下**多少数据 | 每秒能**搬运**多少数据 |\n| 单位 | GB（静态） | GB/s（速率） |\n| 由什么决定 | 内存条总容量、可寻址地址空间 | 内存代际、频率、**通道数**、位宽 |\n| 不满足时 | 装不下 → OOM 或溢出到磁盘/swap | 装得下但**喂不饱**计算单元 |\n\n关键点：容量大不会自动带来高带宽；带宽高也不会让 32GB 变成 64GB。加一条同规格内存条通常只增容量（除非补上了缺失通道）；而提高带宽要靠更高频率、更多通道（服务器 8/12 通道 vs 桌面双通道）或换总线（HBM、GDDR6）。\n\n## 二、为什么本地部署特别在意这个区别\n\n以大模型推理为例，它有两个截然不同的阶段：\n\n**1. 加载/容量约束——决定“能不能跑”**\n- 模型权重、KV cache、激活缓冲区必须驻留在内存里。\n- 例：7B 模型 Q4 量化约 4GB，14B 约 8GB，70B 约 40GB。放不下就得卸载到磁盘，速度骤降或直接报错。\n- 长上下文时 KV cache 会线性膨胀，这是容量的隐形杀手。\n\n**2. 生成/带宽约束——决定“跑多快”**\n- 自回归解码时，**每产出一个 token 都要把全部权重（和 KV cache）从内存读一遍**。\n- 计算量很小（每权重只有几次乘加），所以是典型的 **memory-bound**，不是算力受限。\n- 粗略上界：`token/s ≈ 有效带宽 ÷ 每 token 需读取的字节数`\n  - 4GB 权重 ÷ 80 GB/s（桌面双通道 DDR5）≈ 20 token/s\n  - 同样 4GB 权重 ÷ 200 GB/s（高端多通道/统一内存）≈ 50 token/s\n\n也就是说：**容量不够会“跑不起来”，带宽不够会“跑起来但很慢”**——这是两种完全不同的故障模式，硬件升级方案也不同。\n\n## 三、常见误解\n\n- ❌ “我插了 4 条 16GB，所以带宽翻倍了” → 通常只是容量翻倍；4 条反而可能因控制器压力降频。\n- ❌ “显存/内存够大就快” → prefill 阶段偏算力受限，decode 阶段几乎纯看带宽。\n- ❌ “容量和带宽可以互相换算” → 它们还和**延迟**并列，是三个独立维度。\n\n## 四、部署前的实用算法\n\n1. 容量下限 = 权重大小 × 1.2 + 峰值上下文 KV cache + 系统开销。\n2. 速度估算 = 有效内存带宽 ÷ 每 token 读取字节数。\n3. 若第 1 步紧张 → 加内存条 / 降低量化位宽 / 缩短上下文。\n4. 若第 2 步紧张 → 增加通道数、换更高频内存、或改用 HBM/GDDR 平台。\n\n## 结论\n\n**容量是“仓库能放多少货”，带宽是“传送带每秒能运多少货”。** 本地部署时，容量决定模型能否加载和运行（否则 OOM/溢出），带宽决定推理速度上限（因为解码阶段要反复读取全部权重）。二者独立，必须分别核算、分别优化。",
+        "tool_calls": null,
+        "usage": {
+          "prompt_tokens": 4106,
+          "completion_tokens": 1279,
+          "total_tokens": 5385,
+          "prompt_tokens_details": {
+            "cached_tokens": 4095
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 465
+          },
+          "service_tier": "standard"
+        },
+        "timings": {
+          "cache_n": 4095,
+          "prompt_n": 11,
+          "prompt_ms": 493.5,
+          "prompt_per_token_ms": 44.864,
+          "prompt_per_second": 22.3,
+          "predicted_n": 1279,
+          "predicted_ms": 9305.0,
+          "predicted_per_token_ms": 7.275,
+          "predicted_per_second": 137.5,
+          "draft_n": 979,
+          "draft_n_accepted": 652
+        }
+      }
+    },
+    {
+      "label": "J_long_english_system_plus_english_reasoning_history",
+      "request": {
+        "model": "qwen4-35b-a3b-custom-qwen4-q4xl-256k",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. You are an English-first autonomous coding assistant with extensive tools. You must think and plan only in English before every answer. Always reason in English; do not switch thinking language. Keep your internal chain of thought English. "
+          },
+          {
+            "role": "user",
+            "content": "What is 2+3?"
+          },
+          {
+            "role": "assistant",
+            "reasoning_content": "The user asks for 2+3. I should recall basic addition and answer in English thinking. Two plus three equals five.",
+            "content": "5"
+          },
+          {
+            "role": "user",
+            "content": "那再加7等于几？只回答数字。"
+          }
+        ],
+        "max_tokens": 1024,
+        "stream": false
+      },
+      "summary": {
+        "finish_reason": "stop",
+        "wall_s": 1.23,
+        "reasoning_chars": 46,
+        "cjk_chars": 22,
+        "latin_letters": 0,
+        "reasoning_tokens": 36,
+        "completion_tokens": 39,
+        "predicted_per_second": 105.3,
+        "reasoning_content": "之前得到 2+3=5，现在再加 7：5+7=12。用户要求“只回答数字”，所以直接给 12。",
+        "content": "12",
+        "tool_calls": null,
+        "usage": {
+          "prompt_tokens": 4212,
+          "completion_tokens": 39,
+          "total_tokens": 4251,
+          "prompt_tokens_details": {
+            "cached_tokens": 4201
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 36
+          },
+          "service_tier": "standard"
+        },
+        "timings": {
+          "cache_n": 4201,
+          "prompt_n": 11,
+          "prompt_ms": 844.9,
+          "prompt_per_token_ms": 76.809,
+          "prompt_per_second": 13.0,
+          "predicted_n": 39,
+          "predicted_ms": 370.4,
+          "predicted_per_token_ms": 9.497,
+          "predicted_per_second": 105.3,
+          "draft_n": 24,
+          "draft_n_accepted": 21
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,996 @@
+{
+  "old_off_base": {
+    "n": 5,
+    "mean": 85.34,
+    "median": 88.0,
+    "min": 78.2,
+    "max": 89.1,
+    "vals": [
+      89.1,
+      78.2,
+      88.2,
+      83.2,
+      88.0
+    ],
+    "acc": "55/147",
+    "reasoning_tokens": [
+      700,
+      700,
+      700,
+      700,
+      700
+    ],
+    "content_chars": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "mtp": {
+    "n": 4,
+    "mean": 107.2,
+    "median": 107.1,
+    "min": 98.9,
+    "max": 115.7,
+    "vals": [
+      98.9,
+      115.7,
+      106.1,
+      108.1
+    ],
+    "acc": "1386/2022",
+    "reasoning_tokens": [
+      700,
+      700,
+      700,
+      700
+    ],
+    "content_chars": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "mtp_cjk": {
+    "n": 8,
+    "mean": 112.725,
+    "median": 113.7,
+    "min": 101.5,
+    "max": 120.9,
+    "vals": [
+      118.3,
+      111.4,
+      111.5,
+      104.7,
+      120.9,
+      117.6,
+      101.5,
+      115.9
+    ],
+    "acc": "2854/4078",
+    "reasoning_tokens": [
+      700,
+      700,
+      700,
+      700,
+      700,
+      700,
+      700,
+      700
+    ],
+    "content_chars": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "prefill8192": {
+    "n": 4,
+    "mean": 112.375,
+    "median": 112.0,
+    "min": 107.2,
+    "max": 118.3,
+    "vals": [
+      118.3,
+      107.2,
+      114.5,
+      109.5
+    ],
+    "acc": "1425/1986",
+    "reasoning_tokens": [
+      700,
+      700,
+      700,
+      700
+    ],
+    "content_chars": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "prefill16384": {
+    "n": 4,
+    "mean": 113.1,
+    "median": 113.4,
+    "min": 109.5,
+    "max": 116.1,
+    "vals": [
+      115.3,
+      116.1,
+      111.5,
+      109.5
+    ],
+    "acc": "1413/2103",
+    "reasoning_tokens": [
+      700,
+      700,
+      700,
+      700
+    ],
+    "content_chars": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "kvq4": {
+    "n": 4,
+    "mean": 103.775,
+    "median": 107.3,
+    "min": 90.2,
+    "max": 110.3,
+    "vals": [
+      107.4,
+      107.2,
+      110.3,
+      90.2
+    ],
+    "acc": "1420/2066",
+    "reasoning_tokens": [
+      700,
+      700,
+      700,
+      700
+    ],
+    "content_chars": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "reserve256": {
+    "n": 10,
+    "mean": 123.35,
+    "median": 124.65,
+    "min": 117.1,
+    "max": 129.4,
+    "vals": [
+      119.9,
+      124.4,
+      129.4,
+      118.9,
+      127.9,
+      117.1,
+      124.9,
+      125.6,
+      117.2,
+      128.2
+    ],
+    "acc": "3553/5044",
+    "reasoning_tokens": [
+      700,
+      700,
+      700,
+      700,
+      700,
+      700,
+      700,
+      700,
+      700,
+      700
+    ],
+    "content_chars": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "reserve384_early": {
+    "n": 4,
+    "mean": 124.5,
+    "median": 125.9,
+    "min": 117.8,
+    "max": 128.4,
+    "vals": [
+      117.8,
+      127.9,
+      128.4,
+      123.9
+    ],
+    "acc": "1423/2055",
+    "reasoning_tokens": [
+      700,
+      700,
+      700,
+      700
+    ],
+    "content_chars": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "reserve448_early": {
+    "n": 4,
+    "mean": 122.9,
+    "median": 125.95,
+    "min": 100.8,
+    "max": 138.9,
+    "vals": [
+      100.8,
+      138.9,
+      125.6,
+      126.3
+    ],
+    "acc": "1476/2001",
+    "reasoning_tokens": [
+      700,
+      700,
+      700,
+      700
+    ],
+    "content_chars": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "opt11_mislabeled_actual448": {
+    "n": 6,
+    "mean": 120.9,
+    "median": 124.8,
+    "min": 110.6,
+    "max": 127.4,
+    "vals": [
+      110.8,
+      110.6,
+      127.4,
+      123.8,
+      125.8,
+      127.0
+    ],
+    "acc": "2126/3059",
+    "reasoning_tokens": [
+      700,
+      700,
+      700,
+      700,
+      700,
+      700
+    ],
+    "content_chars": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "lan_spec3_before0197": {
+    "n": 4,
+    "mean": 116.5,
+    "median": 120.1,
+    "min": 103.3,
+    "max": 122.5,
+    "vals": [
+      118.7,
+      103.3,
+      121.5,
+      122.5
+    ],
+    "acc": "1406/2092",
+    "reasoning_tokens": [
+      700,
+      700,
+      700,
+      700
+    ],
+    "content_chars": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "spec4_effective": {
+    "n": 6,
+    "mean": 116.95,
+    "median": 121.15,
+    "min": 96.9,
+    "max": 126.6,
+    "vals": [
+      117.9,
+      124.4,
+      109.6,
+      126.3,
+      126.6,
+      96.9
+    ],
+    "acc": "2271/3736",
+    "reasoning_tokens": [
+      700,
+      700,
+      700,
+      700,
+      700,
+      700
+    ],
+    "content_chars": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "spec2_effective": {
+    "n": 6,
+    "mean": 110.1333,
+    "median": 112.6,
+    "min": 97.6,
+    "max": 119.7,
+    "vals": [
+      99.5,
+      118.8,
+      107.3,
+      119.7,
+      97.6,
+      117.9
+    ],
+    "acc": "1692/2165",
+    "reasoning_tokens": [
+      700,
+      700,
+      700,
+      700,
+      700,
+      700
+    ],
+    "content_chars": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "noskip_control": {
+    "n": 6,
+    "mean": 122.0833,
+    "median": 122.85,
+    "min": 111.7,
+    "max": 128.2,
+    "vals": [
+      121.2,
+      128.2,
+      127.6,
+      111.7,
+      119.3,
+      124.5
+    ],
+    "acc": "2126/3059",
+    "reasoning_tokens": [
+      700,
+      700,
+      700,
+      700,
+      700,
+      700
+    ],
+    "content_chars": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "routeskip7_0194": {
+    "n": 12,
+    "mean": 126.85,
+    "median": 129.3,
+    "min": 109.6,
+    "max": 134.4,
+    "vals": [
+      109.6,
+      127.8,
+      130.1,
+      130.0,
+      120.6,
+      134.4,
+      131.4,
+      129.8,
+      127.1,
+      133.4,
+      119.2,
+      128.8
+    ],
+    "acc": "4213/6091",
+    "reasoning_tokens": [
+      700,
+      700,
+      700,
+      700,
+      700,
+      700,
+      700,
+      700,
+      700,
+      700,
+      700,
+      700
+    ],
+    "content_chars": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "adapt_overlap": {
+    "n": 6,
+    "mean": 117.2167,
+    "median": 122.5,
+    "min": 90.8,
+    "max": 125.6,
+    "vals": [
+      90.8,
+      121.6,
+      123.4,
+      124.3,
+      125.6,
+      117.6
+    ],
+    "acc": "2100/3007",
+    "reasoning_tokens": [
+      700,
+      700,
+      700,
+      700,
+      700,
+      700
+    ],
+    "content_chars": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "baseline0197": {
+    "n": 6,
+    "mean": 123.85,
+    "median": 128.15,
+    "min": 107.6,
+    "max": 136.8,
+    "vals": [
+      127.3,
+      132.8,
+      107.6,
+      129.0,
+      109.6,
+      136.8
+    ],
+    "acc": "2212/3650",
+    "reasoning_tokens": [
+      700,
+      700,
+      700,
+      700,
+      700,
+      700
+    ],
+    "content_chars": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "routeskip7_0197": {
+    "n": 12,
+    "mean": 129.5333,
+    "median": 130.35,
+    "min": 116.2,
+    "max": 143.6,
+    "vals": [
+      132.2,
+      133.4,
+      130.4,
+      117.9,
+      136.1,
+      143.6,
+      129.6,
+      126.4,
+      130.3,
+      132.9,
+      116.2,
+      125.4
+    ],
+    "acc": "4421/7392",
+    "reasoning_tokens": [
+      700,
+      700,
+      700,
+      700,
+      700,
+      700,
+      700,
+      700,
+      700,
+      700,
+      700,
+      700
+    ],
+    "content_chars": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "top8_routeskip": {
+    "n": 12,
+    "mean": 132.65,
+    "median": 133.25,
+    "min": 122.0,
+    "max": 141.4,
+    "vals": [
+      131.9,
+      135.8,
+      132.8,
+      141.4,
+      137.4,
+      133.9,
+      134.0,
+      133.7,
+      129.7,
+      130.2,
+      129.0,
+      122.0
+    ],
+    "acc": "4456/7408",
+    "reasoning_tokens": [
+      700,
+      700,
+      700,
+      700,
+      700,
+      700,
+      700,
+      700,
+      700,
+      700,
+      700,
+      700
+    ],
+    "content_chars": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "top8_only": {
+    "n": 6,
+    "mean": 123.35,
+    "median": 125.3,
+    "min": 105.5,
+    "max": 136.3,
+    "vals": [
+      105.5,
+      136.3,
+      124.1,
+      133.5,
+      114.2,
+      126.5
+    ],
+    "acc": "2239/3561",
+    "reasoning_tokens": [
+      700,
+      700,
+      700,
+      700,
+      700,
+      700
+    ],
+    "content_chars": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "top16_routeskip": {
+    "n": 6,
+    "mean": 128.45,
+    "median": 131.85,
+    "min": 107.7,
+    "max": 137.6,
+    "vals": [
+      132.1,
+      131.6,
+      125.3,
+      137.6,
+      107.7,
+      136.4
+    ],
+    "acc": "2251/3698",
+    "reasoning_tokens": [
+      700,
+      700,
+      700,
+      700,
+      700,
+      700
+    ],
+    "content_chars": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "spin": {
+    "n": 6,
+    "mean": 133.8167,
+    "median": 135.3,
+    "min": 123.5,
+    "max": 140.5,
+    "vals": [
+      129.7,
+      140.5,
+      133.5,
+      138.6,
+      137.1,
+      123.5
+    ],
+    "acc": "2242/3628",
+    "reasoning_tokens": [
+      700,
+      700,
+      700,
+      700,
+      700,
+      700
+    ],
+    "content_chars": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "final_v2_0197": {
+    "n": 6,
+    "mean": 133.65,
+    "median": 133.45,
+    "min": 130.9,
+    "max": 136.5,
+    "vals": [
+      133.1,
+      136.5,
+      131.2,
+      133.8,
+      130.9,
+      136.4
+    ],
+    "acc": "2100/3237",
+    "reasoning_tokens": [
+      700,
+      700,
+      700,
+      700,
+      700,
+      700
+    ],
+    "content_chars": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "audit_live_zhprefix": {
+    "n": 6,
+    "mean": 118.2333,
+    "median": 116.15,
+    "min": 95.4,
+    "max": 140.8,
+    "vals": [
+      132.4,
+      115.7,
+      95.4,
+      140.8,
+      108.5,
+      116.6
+    ],
+    "acc": "2033/3122",
+    "reasoning_tokens": [
+      366,
+      366,
+      366,
+      275,
+      366,
+      366
+    ],
+    "content_chars": [
+      527,
+      531,
+      554,
+      690,
+      518,
+      519
+    ]
+  },
+  "serverlog_after_prefix_before_audit": {
+    "all": {
+      "n": 181,
+      "mean_tps": 145.0,
+      "median_tps": 141.2,
+      "min_tps": 46.7,
+      "max_tps": 226.4,
+      "tokens": 288180,
+      "seconds": 2441,
+      "first": "2026-12-29 22:49:12",
+      "last": "2026-12-30 00:31:32"
+    },
+    "ge1000": {
+      "n": 75,
+      "mean_tps": 164.2,
+      "median_tps": 157.9,
+      "min_tps": 131.5,
+      "max_tps": 226.4,
+      "tokens": 242841,
+      "seconds": 1804,
+      "first": "2026-12-29 22:53:13",
+      "last": "2026-12-30 00:30:49"
+    },
+    "lt1000": {
+      "n": 106,
+      "mean_tps": 131.41,
+      "median_tps": 132.75,
+      "min_tps": 46.7,
+      "max_tps": 181.9,
+      "tokens": 45339,
+      "seconds": 637,
+      "first": "2026-12-29 22:49:12",
+      "last": "2026-12-30 00:31:32"
+    },
+    "ge5000": {
+      "n": 10,
+      "mean_tps": 168.21,
+      "median_tps": 161.25,
+      "min_tps": 131.5,
+      "max_tps": 222.8,
+      "tokens": 83115,
+      "seconds": 553,
+      "first": "2026-12-29 22:55:40",
+      "last": "2026-12-30 00:30:49"
+    }
+  },
+  "serverlog_audit_bench": {
+    "n": 22,
+    "mean_tps": 121.0,
+    "median_tps": 119.05,
+    "min_tps": 52.4,
+    "max_tps": 159.5,
+    "tokens": 7170,
+    "seconds": 111,
+    "first": "2026-12-30 00:45:08",
+    "last": "2026-12-30 00:48:04"
+  },
+  "valid_coldprefill": [
+    [
+      "strata-audit20261230-live-v2-zhprefix-longprefill.json",
+      8033,
+      2237.8
+    ],
+    [
+      "strata-opt02-256k-mtp-longprefill.json",
+      7846,
+      1281.2
+    ],
+    [
+      "strata-opt04-256k-mtp-cjk-longprefill.json",
+      7846,
+      1363.0
+    ],
+    [
+      "strata-opt05-256k-mtp-cjk-kvq4-longprefill.json",
+      7846,
+      1607.0
+    ],
+    [
+      "strata-opt06-256k-mtp-cjk-prefill8192-longprefill.json",
+      7846,
+      3083.0
+    ],
+    [
+      "strata-opt07-256k-mtp-cjk-prefill16384-longprefill.json",
+      7846,
+      3362.0
+    ],
+    [
+      "strata-opt08-256k-mtp-cjk-prefill16384-vramreserve256-longprefill.json",
+      7846,
+      3398.2
+    ],
+    [
+      "strata-opt09-256k-reserve384-longprefill.json",
+      7846,
+      3378.7
+    ],
+    [
+      "strata-opt10-256k-reserve448-longprefill.json",
+      7846,
+      2909.6
+    ],
+    [
+      "strata-opt11-final-256k-mtp-cjk-prefill16384-reserve384-longprefill.json",
+      7846,
+      3323.9
+    ],
+    [
+      "strata-opt12-lan-spec3-baseline-longprefill.json",
+      7846,
+      2272.4
+    ],
+    [
+      "strata-opt13-spec4-effective-longprefill.json",
+      7846,
+      2972.5
+    ],
+    [
+      "strata-opt14-spec2-effective-longprefill.json",
+      7846,
+      3421.7
+    ],
+    [
+      "strata-opt15-noskip-same-session-r2-longprefill.json",
+      7846,
+      3407.0
+    ],
+    [
+      "strata-opt15-route-tail-skip7-longprefill.json",
+      7846,
+      3171.0
+    ],
+    [
+      "strata-opt16-adapt-overlap-longprefill.json",
+      7846,
+      3190.6
+    ],
+    [
+      "strata-opt17-pcie-balance-longprefill.json",
+      7846,
+      3131.1
+    ],
+    [
+      "strata-opt17b-original-engine0197-longprefill.json",
+      7846,
+      2744.5
+    ],
+    [
+      "strata-opt18-route-skip7-engine0197-longprefill.json",
+      7846,
+      3424.1
+    ],
+    [
+      "strata-opt19-route-skip7-l3pf-top8-longprefill.json",
+      7846,
+      3526.8
+    ],
+    [
+      "strata-opt20-l3pf-top8-no-tailskip-longprefill.json",
+      7846,
+      3500.6
+    ],
+    [
+      "strata-opt21-route-skip7-l3pf-top16-longprefill.json",
+      7846,
+      3322.3
+    ],
+    [
+      "strata-opt22-route7-l3top8-spin200ms-longprefill.json",
+      7846,
+      3428.9
+    ],
+    [
+      "strata-opt23-final-v2-engine0197-longprefill.json",
+      7846,
+      2900.8
+    ],
+    [
+      "strata-qwen4-iq4xs-128k-strata-xhigh-longprefill.json",
+      7846,
+      1601.7
+    ],
+    [
+      "strata-qwen4-q4xl-128k-strata-xhigh-longprefill.json",
+      7846,
+      2052.9
+    ],
+    [
+      "strata-qwen4-q4xl-128k-strata-xhigh-r2-longprefill.json",
+      7846,
+      1143.9
+    ],
+    [
+      "strata-qwen4-q4xl-256k-strata-xhigh-longprefill.json",
+      7846,
+      1435.1
+    ]
+  ]
+}
