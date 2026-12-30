@@ -1,26 +1,29 @@
 # 文档地图（2026-12-30）
 
-## 当前状态：第四套 Strata
+## 当前第四套：Strata
 
-- [strata/README.md](strata/README.md) — 当前配置、速度口径、中文思考摘要。
-- [strata/OPTIMIZATION.md](strata/OPTIMIZATION.md) — 0.1.94→0.1.97 全部有效/否决试验、样本量/范围。
-- [strata/CHINESE-THINKING.md](strata/CHINESE-THINKING.md) — 中文模板、强制前缀、原生预算、10项复测与bug。
-- [strata/EVIDENCE-AUDIT.md](strata/EVIDENCE-AUDIT.md) — **先看**：旧摘要错误、撤回项、重算口径。
-- [strata/RUNBOOK.md](strata/RUNBOOK.md) — 复现/操作/回退参考（非一键安装）。
-- [evidence/strata/README.md](../evidence/strata/README.md) — 脱敏原始复测与重算产物。
+- [../README.md](../README.md) — **展示面**：问题、结论、方法/结果、为什么快/瓶颈、质量、快速入口。
+- [strata/README.md](strata/README.md) — 第四套配置、实现与运维注意。
+- [strata/EXPERIMENTS.md](strata/EXPERIMENTS.md) — 方法/条件/结果/为什么的详细技术记录。
+- [strata/CHINESE-THINKING.md](strata/CHINESE-THINKING.md) — 软规则→强制前缀→预算；复测与边界。
+- [strata/RUNBOOK.md](strata/RUNBOOK.md) — 复现参考、启停/回退、已知坑（非一键安装）。
+- [strata/config-v2.json](strata/config-v2.json) — 机器可读参考。
+- [QUALITY.md](QUALITY.md) — **质量检测方法**：功能验收、真实使用、官方KL/Top-1参考、未做项。
+- [HISTORY.md](HISTORY.md)、[../CHANGELOG.md](../CHANGELOG.md) — 过程记录：逐步尝试的来历与文档更正。
+- [../template/strata/](../template/strata/) — 原版模板、最终中文前缀模板。
 
-## 历史：llama.cpp 三套基线（前三套）
+## 旧 llama.cpp 三套（冻结历史，前三套）
 
-以下文档保留2026-12-28的llama.cpp实验/部署资料。维护者本机前三套仍完整保留但当前停止；其中仓库自动脚本覆盖Q4_K_XL的两个profile，IQ4_XS第三套只在维护者本机保留。**旧的“当前推荐/当前日常档/默认”等表述是那个时点，不代表第四套。**
+以下仍是2026-12-28留下的原始llama.cpp资料，**原内容保留未改**；其中“当前推荐/当前日常档”是当时的状态。仓库自动启动脚本覆盖两个Q4_K_XL profile；第三套IQ4_XS只保留在维护者本机。当前第四套不靠它们启动。
 
 - [REPRODUCE.md](REPRODUCE.md)、[RUNBOOK.md](RUNBOOK.md)、[SECURITY.md](SECURITY.md)
 - [ARCHITECTURE.md](ARCHITECTURE.md)、[HARDWARE.md](HARDWARE.md)、[LIMITS-AND-UPPER-BOUND.md](LIMITS-AND-UPPER-BOUND.md)
 - [EXPERIMENTS.md](EXPERIMENTS.md)、[DECISIONS.md](DECISIONS.md)、[PACKAGING-AUDIT.md](PACKAGING-AUDIT.md)
-- [lab-notes/](lab-notes/) — 逐阶段历史笔记，保留原样。
+- [lab-notes/](lab-notes/)；[../evidence/README.md](../evidence/README.md) + `../evidence/raw/`（原仓库已有）
+- [../archive/2026-12-28-llama-v1/](../archive/2026-12-28-llama-v1/) — 被当前入口文档替代的旧README/AGENTS/manifest/SHA原文；完整旧树见git历史。
 
-## 机器/证据入口
+## 机器可读入口
 
-- [manifest.json](../manifest.json)：保留旧runtime/model字段供脚本使用；新增`owner_current_configuration`及`strata_reference`指向第四套。
-- [profiles/](../profiles/)：仍为llama.cpp两个可执行profile（`fast-128k`、`long-256k`），**不要拿它们喂给Strata**。当前第四套配置在[strata/config-v2.json](strata/config-v2.json)。
-- [evidence/strata/](../evidence/strata/)：第四套原始复测/统计；旧llama原始证据仍在`evidence/raw/`。
-- [SHA256SUMS](../SHA256SUMS)：更新后的仓库文本/证据校验和（不包含外部二进制/模型）。
+- [../manifest.json](../manifest.json) — 旧llama字段保留兼容；`owner_current_configuration`/`configuration_inventory`/`strata_reference`是当前第四套入口。
+- [../profiles/](../profiles/) — 仍是llama.cpp两套可执行profile；不要用于Strata。第四套看[strata/config-v2.json](strata/config-v2.json)。
+- 当前离线展示不包含第四套原始实验数据/响应（只在维护者本机审计包与上一版git提交历史）；文中的aggregated数字用于论证，并带样本/条件/限制。

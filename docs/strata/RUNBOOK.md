@@ -52,11 +52,11 @@ $st.shared; $st.defaults.reasoning_budget_tokens
 
 ## 速度验证口径（照此才可比）
 
-- 短bench用相同中文约650字说明文，temp0 seed42 max_tokens700，`timings.predicted_per_second`；本机历史阶段数据在`evidence/strata/variant-summary.json`。它测得主要是thinking吞吐；加中文前缀后输出会包含正文，不能与旧“全reasoning”直接做因果比较。
+- 短bench用相同中文约650字说明文，temp0 seed42 max_tokens700，`timings.predicted_per_second`；历史阶段结果在[EXPERIMENTS.md](EXPERIMENTS.md)。它测得主要是thinking吞吐；加中文前缀后输出会包含正文，不能与旧“全reasoning”直接做因果比较。
 - 冷prefill用约300条巡检记录，只看`prompt_n>1000`；缓存重用（prompt_n=4/14）不是冷prefill。n通常1，波动大。
 - 真实速度看服务`done`日志并按输出长度分：本次审计前窗口≥1000 tokens的75条均164.2、中位157.9；短bench同前缀版均118.23。两个口径都保留，别合成一个平均数。
 
-## 已否决（原版记录在OPTIMIZATION）
+## 已否决（详细在EXPERIMENTS.md）
 
 q4_0 KV、spec2/4、ADAPT_OVERLAP、PCIE_BALANCE、L3 top16、POOL_SPIN_US200ms、reserve256风险、自动tune冒进等。MTP在Strata是正收益，旧llama的MTP负结论不能外推。`ROUTE_TAIL_SKIP=7`有损；`L3_PF_TOP=8`官方说不改输出但证据仅小样本。
 

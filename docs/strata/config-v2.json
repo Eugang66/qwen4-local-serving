@@ -44,8 +44,16 @@
     "tune": "skip",
     "parallel": 0,
     "qwen4_mtp_spec": 3,
-    "user_args": ["--prefill", "16384", "--vram-reserve-mib", "384"],
-    "env": {"STRATA_ROUTE_TAIL_SKIP": "7", "STRATA_L3_PF_TOP": "8"},
+    "user_args": [
+      "--prefill",
+      "16384",
+      "--vram-reserve-mib",
+      "384"
+    ],
+    "env": {
+      "STRATA_ROUTE_TAIL_SKIP": "7",
+      "STRATA_L3_PF_TOP": "8"
+    },
     "note_about_spec": "Engine logs say the rendered args --spec 2 is overridden to --spec 3 by qwen4_mtp_spec=3. KQP lookup windows up to 12 is a separate 0.1.97 wide-window setting, not the MTP spec depth."
   },
   "chinese_thinking": {
@@ -54,7 +62,9 @@
     "final_prefill_template_sha256": "74e9dc8b4d3f81c451c3a0f3f4fe1a49d53a9c209c568a36981d2bc7300891de",
     "generation_prefix": "<think>好的，我会用简体中文思考。",
     "prefix_is_prompt_not_generated_text": true,
-    "shared_settings": {"reasoning_budget_tokens": 8192},
+    "shared_settings": {
+      "reasoning_budget_tokens": 8192
+    },
     "request_budget_field": "reasoning_budget_tokens (request-level value overrides shared default; aliases such as thinking_token_budget are supported by Strata)",
     "known_limits": [
       "Prompt-level steering, not a hard logit mask; not every request necessarily returns visible reasoning.",
@@ -63,10 +73,61 @@
     ]
   },
   "speed_observations": {
-    "historical_short_bench_before_chineseprefix_20261229": {"n": 6, "mean_tok_s": 133.65, "median_tok_s": 133.45, "range_tok_s": [130.9, 136.5], "note": "700/700 predicted tokens were reasoning"},
-    "short_bench_with_chineseprefix_20261230": {"n": 6, "mean_tok_s": 118.2333, "median_tok_s": 116.15, "range_tok_s": [95.4, 140.8], "reasoning_tokens_per_run": [366, 366, 366, 275, 366, 366], "note": "Now includes visible answer tokens; output composition changed, not a pure prefix-cost estimate."},
-    "real_runtime_done_after_prefix_before_audit": {"window_local": "2026-12-29 22:48:28 to 2026-12-30 00:31", "all_requests": {"n": 181, "mean_tok_s": 145.0, "median_tok_s": 141.2, "range_tok_s": [46.7, 226.4]}, "output_at_least_1000_tokens": {"n": 75, "mean_tok_s": 164.2, "median_tok_s": 157.9, "range_tok_s": [131.5, 226.4]}, "one_example": {"generated_tokens": 12978, "seconds": 84, "tok_s": 157.3}},
+    "historical_short_bench_before_chineseprefix_20261229": {
+      "n": 6,
+      "mean_tok_s": 133.65,
+      "median_tok_s": 133.45,
+      "range_tok_s": [
+        130.9,
+        136.5
+      ],
+      "note": "700/700 predicted tokens were reasoning"
+    },
+    "short_bench_with_chineseprefix_20261230": {
+      "n": 6,
+      "mean_tok_s": 118.2333,
+      "median_tok_s": 116.15,
+      "range_tok_s": [
+        95.4,
+        140.8
+      ],
+      "reasoning_tokens_per_run": [
+        366,
+        366,
+        366,
+        275,
+        366,
+        366
+      ],
+      "note": "Now includes visible answer tokens; output composition changed, not a pure prefix-cost estimate."
+    },
+    "real_runtime_done_after_prefix_before_audit": {
+      "window_local": "2026-12-29 22:48:28 to 2026-12-30 00:31",
+      "all_requests": {
+        "n": 181,
+        "mean_tok_s": 145.0,
+        "median_tok_s": 141.2,
+        "range_tok_s": [
+          46.7,
+          226.4
+        ]
+      },
+      "output_at_least_1000_tokens": {
+        "n": 75,
+        "mean_tok_s": 164.2,
+        "median_tok_s": 157.9,
+        "range_tok_s": [
+          131.5,
+          226.4
+        ]
+      },
+      "one_example": {
+        "generated_tokens": 12978,
+        "seconds": 84,
+        "tok_s": 157.3
+      }
+    },
     "method_caveats": "Historical sequential samples, small n, non-blind, varying hardware state; not a single stable SLA. Different output lengths/compositions should not be merged."
   },
-  "legend": "For full provenance, limits, retractions and per-variant stats see docs/strata/*.md and evidence/strata/variant-summary.json."
+  "legend": "This is a configuration reference for the owner-current fourth Strata profile. Methods/results/bottleneck/quality limits: docs/strata/EXPERIMENTS.md, docs/strata/README.md, docs/QUALITY.md. Raw fourth-config experiment data is kept on the owner machine, not in this repo."
 }

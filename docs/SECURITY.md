@@ -1,7 +1,5 @@
 # 安全与隐私
 
-> **状态说明（2026-12-30）**：本文件仍是**旧llama.cpp三套基线阶段**的历史资料；其中“当前推荐/当前日常档”等是当时（2026-12-28）的状态。维护者当前运行的是第四套Strata中文思考快档，现状入口见 [docs/strata/README.md](strata/README.md)，数字/撤回见 [证据审计](strata/EVIDENCE-AUDIT.md)。
-
 ## 核心规则
 
 - **API key不在Git**：`api-key.example.txt`只是占位符；bootstrap生成随机key到`<Root>\ops\qwen4-api-key.txt`，该目录在`.gitignore`，不应上传。

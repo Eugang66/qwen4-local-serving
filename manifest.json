@@ -2,7 +2,7 @@
   "schema_version": 2,
   "project": "qwen4-local-serving",
   "verified_on_local_date": "2026-12-30",
-  "verification_scope": "Fourth owner-current configuration (Strata) was tested on the owner machine: 10-case Chinese injection rerun, 6-run same-prompt bench + one prefill on 2026-12-30, and prior raw responses were re-audited. Legacy llama.cpp measurements remain historical; fresh-machine one-click install for Strata was not tested.",
+  "verification_scope": "Fourth owner-current Strata configuration measured on the owner machine (2026-12-30 audit: 10-case functional Chinese matrix, 6-run same-prompt bench + one prefill, prior raw results rechecked). Legacy llama.cpp measurements retained as history. Fresh-machine one-click install for Strata not tested. README is a showcase of methods/results/bottleneck/quality; raw fourth-config data is kept on owner machine, not public.",
   "canonical_profile": "strata-q4xl-256k-v2",
   "profile_note": "The owner now runs the fourth configuration, a Strata reference profile. The profiles map below remains the legacy llama.cpp launcher profiles; see configuration_inventory and owner_current_configuration.",
   "hardware_baseline": {
@@ -159,7 +159,7 @@
     "checksums": "SHA256SUMS",
     "contains_strata_runtime_or_installer": false,
     "contains_private_api_keys": false,
-    "public_strata_evidence_is_sanitized": true
+    "contains_public_strata_raw_experiment_data": false
   },
   "legacy_profile_note": "profiles/ still contains the two llama.cpp Q4_K_XL profiles consumed by scripts/start-profile.ps1. The owner's third llama.cpp profile is IQ4_XS128K and is retained locally, not in the scripts. Do not feed docs/strata/config-v2.json to start-profile.ps1 or llama.cpp.",
   "owner_current_configuration": {
@@ -224,8 +224,10 @@
       "shared_reasoning_budget_tokens": 8192,
       "steering_level": "prompt-prefix; not logit mask"
     },
-    "audit": "docs/strata/EVIDENCE-AUDIT.md",
-    "evidence": "evidence/strata/README.md"
+    "methods": "docs/strata/EXPERIMENTS.md",
+    "quality": "docs/QUALITY.md",
+    "history": "docs/HISTORY.md",
+    "changelog": "CHANGELOG.md"
   },
   "strata_observed_measurements": {
     "historical_short_bench_before_chinese_prefix_20261229": {
@@ -285,9 +287,8 @@
       "mtp_gain_percent": 25.6,
       "mtp_plus_cjk_mean_tok_s": 112.725,
       "n_cjk": 8
-    },
-    "evidence": "evidence/strata/variant-summary.json",
-    "retracted": "reserve384 ten-sample122.34/+8%; prefix-stable139-to-123/MTP-acceptance-drop cause. See docs/strata/EVIDENCE-AUDIT.md."
+    }
   },
-  "field_scope_note": "Existing runtime/model/thinking_protocol/sampling/server/profiles/observed_measurements fields describe the llama.cpp baseline unless explicitly under strata_* or owner_current_configuration."
+  "field_scope_note": "Existing runtime/model/thinking_protocol/sampling/server/profiles/observed_measurements fields describe the llama.cpp baseline unless explicitly under strata_* or owner_current_configuration.",
+  "repository_layout_note": "Current showcase entry: README.md. Legacy llama docs and previous entry files are preserved (archive/2026-12-28-llama-v1 and git history). New fourth-config raw data/audit dumps are not part of the public tree."
 }

@@ -1,7 +1,5 @@
 # 实验总账：有效、失败、条件与未验证
 
-> **状态说明（2026-12-30）**：本文件仍是**旧llama.cpp三套基线阶段**的历史资料；其中“当前推荐/当前日常档”等是当时（2026-12-28）的状态。维护者当前运行的是第四套Strata中文思考快档，现状入口见 [docs/strata/README.md](strata/README.md)，数字/撤回见 [证据审计](strata/EVIDENCE-AUDIT.md)。
-
 所有结果来自同一台参考机器（见`HARDWARE.md`），2026-12-26至12-28。`evidence/raw/`有可机器读取的原始JSON；`lab-notes/`是当时的完整报告，部分中间“当前”已过时，以本表和`manifest.json`为准。
 
 ## 结论速览
